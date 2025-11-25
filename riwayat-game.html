@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Riwayat Permainan</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER (Tetap Sama) -->
+    <header class="history-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <div class="game-nav">
+                <a href="#" onclick="window.location.reload(); return false;" class="nav-link-icon">
+                    <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+                </a>
+                <a href="halaman-utama.html" class="nav-link-icon">
+                    <i class="fa-solid fa-house"></i> HALAMAN UTAMA
+                </a>
+            </div>
+
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN RIWAYAT BARU (1 KOLOM) -->
+    <main class="history-main">
+        
+        <!-- Kartu Besar Utama -->
+        <div class="history-wide-card">
+            <div class="history-header-wide">
+                RIWAYAT PERMAINAN ANDA
+            </div>
+            
+            <div class="history-list-wide" id="full-history-list">
+                <!-- Javascript akan mengisi ini -->
+                <div class="empty-placeholder">Belum ada data permainan</div>
+            </div>
+        </div>
+
+        <!-- Tombol Hapus -->
+        <button onclick="clearHistory()" class="btn-clear-history">
+            Hapus Riwayat
+        </button>
+    </main>
+
+    <!-- SCRIPT TAMPILAN BARU -->
+    <script>
+        const historyData = JSON.parse(localStorage.getItem('gameHistory')) || [];
+        const listContainer = document.getElementById('full-history-list');
+
+        if (historyData.length > 0) {
+            listContainer.innerHTML = ""; // Bersihkan placeholder
+
+            historyData.forEach(item => {
+                // Buat Elemen Baris Panjang
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'history-item-row';
+                
+                // Format Teks: Game - Skor: XX | Waktu Selesai: XX:XX
+                // Cek jika ada data waktu, jika tidak ada (data lama) pakai "-"
+                const timeText = item.time ? item.time : "-";
+                
+                rowDiv.textContent = `${item.game} (Skor: ${item.score} | Waktu Selesai: ${timeText})`;
+                
+                listContainer.appendChild(rowDiv);
+            });
+
+            // Tambahkan kotak kosong untuk estetika (sesuai gambar ada 3 baris)
+            for(let i=0; i<2; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'history-item-row';
+                emptyDiv.style.visibility = 'hidden'; // Kosong tapi ada layoutnya
+                // Atau biarkan kosong: emptyDiv.innerHTML = "&nbsp;";
+                listContainer.appendChild(emptyDiv);
+            }
+        }
+
+        function clearHistory() {
+            if(confirm("Hapus semua riwayat?")) {
+                localStorage.removeItem('gameHistory');
+                location.reload();
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Umpan Balik</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER (Sesuai Gambar: Logo | Muat Ulang | Halaman Utama | Profil) -->
+    <header class="feedback-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <!-- Tombol Muat Ulang -->
+            <a href="#" onclick="window.location.reload(); return false;" class="nav-action-link">
+                <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+            </a>
+
+            <!-- Tombol Halaman Utama -->
+            <a href="halaman-utama.html" class="nav-action-link">
+                <i class="fa-solid fa-house"></i> HALAMAN UTAMA
+            </a>
+
+            <!-- Profil User -->
+            <div class="user-profile-pill dark-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN -->
+    <main class="feedback-main">
+        <div class="feedback-container">
+            
+            <!-- KARTU FORMULIR (KIRI) -->
+            <div class="feedback-left">
+                <h1 class="feedback-title">UMPAN BALIK</h1>
+                <p class="feedback-subtitle">
+                    Masuk ke akun Anda terlebih dahulu agar dapat memberikan <a href="#" class="link-highlight">UMPAN BALIK</a>
+                </p>
+
+                <form id="feedbackForm">
+                    <!-- Input 1 -->
+                    <input type="text" class="input-pill" placeholder="Ceritakan pengalaman bermain Anda!" required>
+
+                    <!-- Input 2 -->
+                    <input type="text" class="input-pill" placeholder="Bagaimana kualitas materi dan alur permainan?" required>
+
+                    <!-- Input 3 -->
+                    <input type="text" class="input-pill" placeholder="Hal apa yang perlu Kami perbaiki?" required>
+
+                    <!-- Rating & Tombol -->
+                    <div class="rating-submit-area">
+                        <div class="rating-box">
+                            <span>Nilai Keseluruhan:</span>
+                            <div class="star-group">
+                                <i class="fa-regular fa-star star-icon" data-value="1"></i>
+                                <i class="fa-regular fa-star star-icon" data-value="2"></i>
+                                <i class="fa-regular fa-star star-icon" data-value="3"></i>
+                                <i class="fa-regular fa-star star-icon" data-value="4"></i>
+                                <i class="fa-regular fa-star star-icon" data-value="5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Kirim -->
+                        <button type="submit" class="btn-kirim-teal">KIRIM</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ILUSTRASI (KANAN) -->
+            <div class="illustration-right">
+                <!-- Ganti dengan gambar dokter yang sesuai -->
+                <img src="gambar/umpan-balik.png" alt="Dokter Feedback" class="img-doctor">
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Script Javascript -->
+    <script>
+        // 1. Logika Bintang
+        const stars = document.querySelectorAll('.star-icon');
+        let currentRating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const value = parseInt(star.getAttribute('data-value'));
+                currentRating = value;
+                updateStars(value);
+            });
+        });
+
+        function updateStars(value) {
+            stars.forEach(s => {
+                const sValue = parseInt(s.getAttribute('data-value'));
+                if (sValue <= value) {
+                    s.classList.remove('fa-regular');
+                    s.classList.add('fa-solid');
+                    s.classList.add('active-star'); // Warna Cyan
+                } else {
+                    s.classList.remove('fa-solid');
+                    s.classList.add('fa-regular');
+                    s.classList.remove('active-star');
+                }
+            });
+        }
+
+        // 2. Mencegah Pindah Halaman saat Submit
+        const form = document.getElementById('feedbackForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // KUNCI UTAMA: Stop reload
+            
+            alert(`Terima kasih! Umpan balik tersimpan.\nRating: ${currentRating}/5`);
+            
+            // Opsional: Kosongkan form setelah kirim
+            // form.reset();
+            // updateStars(0);
+        });
+    </script>
+
+</body>
+</html>

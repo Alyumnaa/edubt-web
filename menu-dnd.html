@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Menu Tarik Letakkan</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <div class="game-nav">
+                <a href="#" onclick="window.location.reload(); return false;" class="nav-link-icon">
+                    <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+                </a>
+                <a href="halaman-utama.html" class="nav-link-icon">
+                    <i class="fa-solid fa-house"></i> HALAMAN UTAMA
+                </a>
+            </div>
+
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN -->
+    <main class="game-main">
+        
+        <!-- Judul Halaman (Sesuai Gambar) -->
+        <div class="game-title-pill">
+            PERMAINAN SIMULASI PENGGUNAAN UBT
+        </div>
+
+        <!-- Container Dua Kartu -->
+        <div class="game-selection-container">
+            
+            <!-- KARTU KIRI: Deskripsi Game -->
+            <div class="game-card cursor-default">
+                <div class="game-card-header">
+                    <h2>TARIK DAN LETAKKAN</h2>
+                </div>
+                <div class="game-card-body">
+                    <div class="game-img-area">
+                        <!-- Gunakan gambar yang sama dengan di halaman pilih-game -->
+                        <img src="gambar/dnd.png" alt="Ilustrasi Tarik Letakkan">
+                    </div>
+                    <p>
+                        Pilih langkah pemasangan yang tepat untuk penanganan Perdarahan Pascapersalinan (PPH) dengan cara tarik dan letakkan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- KARTU KANAN: Tombol Menu -->
+            <div class="game-card cursor-default">
+                <div class="game-card-header">
+                    <h2>INFORMASI</h2>
+                </div>
+                <div class="game-card-body menu-buttons-body">
+
+                    <!-- Tombol Mulai -->
+                    <a href="game-dnd.html" class="btn-menu-outline">
+                        Mulai Permainan
+                    </a>
+
+                    <!-- Tombol Tutorial (AKTIF) -->
+                    <a href="tutorial-permainan.html" class="btn-menu-outline">
+                        Tutorial Permainan
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

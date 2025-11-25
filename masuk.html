@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Masuk</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER KHUSUS HALAMAN LOGIN -->
+    <header class="login-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <!-- Navigasi Kanan: Muat Ulang & Halaman Utama -->
+        <div class="login-nav">
+            <!-- Tombol Muat Ulang (Refresh Halaman) -->
+            <a href="#" onclick="window.location.reload(); return false;" class="nav-action">
+                <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+            </a>
+            
+            <!-- Tombol Halaman Utama (Kembali ke Index) -->
+            <a href="halaman-utama.html" class="nav-action">
+                <i class="fa-solid fa-house"></i> HALAMAN UTAMA
+            </a>
+        </div>
+    </header>
+
+    <!-- KONTEN LOGIN -->
+    <main class="login-main">
+        <div class="login-container">
+            
+            <!-- KARTU LOGIN (KIRI) -->
+            <div class="login-card">
+                <h1 class="login-title">Selamat Datang</h1>
+
+                <form action="#">
+                    <!-- Input Email dengan Ikon User -->
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user input-icon-left"></i>
+                        <input type="email" placeholder="EMAIL" required>
+                    </div>
+
+                    <!-- Input Password dengan Ikon Gembok & Mata -->
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon-left"></i>
+                        <input type="password" placeholder="KATA SANDI" id="passwordInput" required>
+                        <i class="fa-solid fa-eye input-icon-right" id="togglePassword" style="cursor: pointer;"></i>
+                    </div>
+
+                    <!-- Opsi Tambahan -->
+                    <div class="login-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> INGAT SAYA
+                        </label>
+                        <a href="#" class="forgot-password">LUPA KATA SANDI?</a>
+                    </div>
+
+                    <!-- Tombol Masuk -->
+                    <button type="submit" class="btn-full-login">MASUK</button>
+
+                    <!-- Link Daftar -->
+                    <div class="register-link">
+                        Tidak Punya Akun? <a href="#">DAFTAR SEKARANG</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ILUSTRASI DOKTER (KANAN) -->
+            <div class="illustration-side">
+                <!-- Gunakan gambar dokter yang sama -->
+                <img src="gambar/masuk.png">
+                <!-- Bubble Icon (Optional jika sudah ada di gambar) -->
+                <div class="bubble-overlay">
+                    <i class="fa-solid fa-venus"></i>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+<!-- Letakkan kode ini di bagian paling bawah, sebelum </body> -->
+<script>
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#passwordInput');
+
+    togglePassword.addEventListener('click', function (e) {
+        // 1. Cek tipe atribut saat ini (password atau text)
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        
+        // 2. Ubah tipe atributnya
+        password.setAttribute('type', type);
+
+        // 3. Ubah ikon mata (Buka/Tutup)
+        // Jika type jadi text (terlihat), ubah ikon jadi mata dicoret (fa-eye-slash)
+        // Jika type jadi password (sembunyi), ubah ikon jadi mata biasa (fa-eye)
+        this.classList.toggle('fa-eye-slash');
+        this.classList.toggle('fa-eye');
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Pilih Permainan</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER GABUNGAN (Navigasi + Profil) -->
+    <header class="game-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <!-- Navigasi Tengah -->
+            <div class="game-nav">
+                <a href="#" onclick="window.location.reload(); return false;" class="nav-link-icon">
+                    <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+                </a>
+                <a href="halaman-utama.html" class="nav-link-icon">
+                    <i class="fa-solid fa-house"></i> HALAMAN UTAMA
+                </a>
+            </div>
+
+            <!-- Profil Kanan -->
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="game-main">
+        
+        <!-- Judul Pill -->
+        <div class="game-title-pill">
+            PILIH PERMAINAN SESUAI MINAT ANDA
+        </div>
+
+        <!-- Container Kartu Pilihan -->
+         <div class="game-selection-container">
+    
+    <!-- KARTU 1: Tarik & Letakkan -->
+     <a href="menu-dnd.html" class="card-link"> 
+        <div class="game-card">
+            <div class="game-card-header">
+                <h2>TARIK DAN LETAKKAN</h2>
+            </div>
+            <div class="game-card-body">
+                <!-- Area Gambar -->
+                 <div class="game-img-area">
+                    <!-- GANTI src dengan nama file gambar hasil crop Anda -->
+                     <img src="gambar/dnd.png" alt="Ilustrasi Tarik Letakkan">
+                    </div>
+                    <p>
+                        Pilih langkah pemasangan yang tepat untuk penanganan Perdarahan Pascapersalinan (PPH) dengan cara tarik dan letakkan.
+                    </p>
+                </div>
+            </div>
+        </a>
+
+    <!-- KARTU 2: Kuis Pilihan Ganda -->
+     <a href="menu-kuis.html" class="card-link">
+        <div class="game-card">
+            <div class="game-card-header">
+                <h2>KUIS PILIHAN GANDA</h2>
+            </div>
+            <div class="game-card-body">
+                <!-- Area Gambar -->
+                 <div class="game-img-area">
+                    <!-- GANTI src dengan nama file gambar hasil crop Anda -->
+                     <img src="gambar/kuis.png" alt="Ilustrasi Kuis">
+                    </div>
+                    <p>
+                        Kuis pilihan ganda tentang penanganan Perdarahan Pascapersalinan (PPH).
+                    </p>
+                </div>
+            </div>
+        </a>
+    </div>
+</main>
+
+</body>
+</html>

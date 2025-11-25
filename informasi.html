@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Informasi</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER (Sama dengan Index, tapi link Informasi Aktif & Tombol Profil Beda) -->
+    <header>
+        <div class="logo-container">
+            <!-- Pastikan nama file gambar logo sama dengan di index.html -->
+            <img src="gambar/logo-web.png" alt="Logo EDUBT" class="main-logo">
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="halaman-utama.html">BAHASA</a></li>
+                <li><a href="informasi.html" class="active-link">INFORMASI</a></li> <!-- Mengarah ke halaman ini -->
+                <li><a href="lapor-kendala.html">LAPOR KENDALA</a></li> <!-- Mengarah ke halaman lapor -->
+            </ul>
+            
+            <!-- Tombol Profil berbeda sesuai gambar kedua -->
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- KONTEN INFORMASI -->
+    <main class="info-main">
+        <div class="info-container">
+            
+            <!-- KARTU 1: PPH (WHO Logo) -->
+            <div class="info-card">
+                <div class="card-icon-large">
+                    <!-- Ganti dengan Logo WHO -->
+                    <img src="gambar/who.png" alt="Logo WHO">
+                </div>
+                <div class="card-text">
+                    <h2 class="card-title">Permasalahan Perdarahan Pascapersalinan (PPH)</h2>
+                    <p>
+                        Menurut World Health Organization (WHO), Perdarahan Pascapersalinan merupakan faktor kematian ibu sebanyak 70.000 di seluruh dunia. Bahkan ketika perempuan berhasil selamat, mereka sering memerlukan operasi mendesak untuk menghentikan perdarahan dan mungkin menghadapi masalah reproduksi seumur hidup.
+                    </p>
+                </div>
+            </div>
+
+            <!-- KARTU 2: UBT (Ilustrasi Dokter + Checkmark) -->
+            <div class="info-card">
+                <div class="card-icon-large">
+                    <!-- Ganti dengan Ilustrasi Dokter duduk -->
+                    <img src="gambar/ubt.png" alt="UBT">
+                </div>
+                <div class="card-text middle-text">
+                    <h2 class="card-title">Uterine Balloon Tamponade (UBT)</h2>
+                    <p>
+                        World Health Organization (WHO) berusaha untuk mengurangi angka kematian ibu pascapersalinan dengan bantuan Uterine Balloon Tamponade (UBT).
+                    </p>
+                </div>
+                <div class="card-extra">
+                    <ul class="check-list">
+                        <li><i class="fa-solid fa-circle-check"></i> <span>Mengurangi perdarahan pascapersalinan.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span>Prosedur bersifat Non-Invasif.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- BARIS BAWAH: KARTU GAME & TOMBOL HALAMAN UTAMA -->
+            <div class="bottom-row">
+                
+                <!-- KARTU 3: Metode Pembelajaran -->
+                <div class="info-card wide-card">
+                    <div class="card-icon-large">
+                        <!-- Ganti dengan Teks Pixel Art GAME TIME -->
+                        <img src="gambar/game.png" alt="Game">
+                    </div>
+                    <div class="card-text">
+                        <h2 class="card-title">Metode Pembelajaran</h2>
+                    </p>
+                    Permainan tarik dan letakkan serta kuis pilihan ganda terkait penggunaan Uterine Balloon Tamponade (UBT), dikawal oleh dokter umum dan dokter spesialis guna bahan pembelajaran para tenaga kesehatan dengan bentu animasi visual.
+                </p>
+                    </div>
+                </div>
+    </main>
+
+</body>
+</html>

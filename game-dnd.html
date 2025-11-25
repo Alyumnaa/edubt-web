@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Simulasi Drag & Drop</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <div class="game-nav">
+                <!-- Muat Ulang -->
+                <a href="#" onclick="window.location.reload(); return false;" class="nav-link-icon">
+                    <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+                </a>
+                <!-- Menu Permainan (Kembali ke Menu Tarik) -->
+                <a href="menu-dnd.html" class="nav-link-icon">
+                    <i class="fa-solid fa-gamepad"></i> MENU PERMAINAN
+                </a>
+            </div>
+
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN GAME -->
+    <main class="drag-main">
+        
+        <!-- Judul & Tombol Selanjutnya -->
+        <div class="drag-top-bar">
+            <div class="drag-title-info">
+                <h1>Simulasi Penggunaan Uterine Balloon Tamponade</h1>
+                <p>Seret dan letakkan komponen yang tepat untuk merakit Uterine Balloon Tamponade (UBT).</p>
+            </div>
+            <!-- Tombol Selanjutnya (Awalnya Sembunyi/Disabled) -->
+            <button id="btn-next-step" class="btn-next-blue" style="display: none;" onclick="nextStep()">SELANJUTNYA</button>
+            <!-- Tombol Lihat Hasil (Muncul di akhir) -->
+            <button id="btn-finish" class="btn-next-blue" style="display: none;" onclick="finishGame()">LIHAT HASIL</button>
+        </div>
+
+        <!-- Area Permainan (2 Kolom) -->
+        <div class="drag-container">
+            
+            <!-- KIRI: Meja Operasi (Drop Zone) -->
+            <div class="drag-card left-panel">
+                <div class="panel-header">MEJA OPERASI</div>
+                <div class="panel-body drop-zone" id="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    
+                    <!-- Pesan Sukses (Hidden by default) -->
+                    <div id="success-msg" class="success-notification" style="display: none;">
+                        <i class="fa-solid fa-circle-check"></i> 
+                        <span>Komponen berhasil terpasang.</span>
+                    </div>
+
+                    <!-- Gambar Utama (Akan berubah seiring progres) -->
+                    <img id="main-display-img" src="https://placehold.co/400x300/eef/aaa?text=Meja+Operasi+Kosong" alt="Progres Rakitan">
+                
+                </div>
+            </div>
+
+            <!-- KANAN: Langkah & Pilihan Alat -->
+            <div class="right-panel-wrapper">
+                
+                <!-- Kotak Instruksi -->
+                <div class="drag-card right-top">
+                    <div class="panel-header">LANGKAH</div>
+                    <div class="panel-body instruction-body">
+                        <p id="instruction-text">
+                            <!-- Teks instruksi akan diisi oleh JS -->
+                            Memuat instruksi...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kotak Pilihan Komponen (Carousel) -->
+                <div class="component-selector-area">
+                    
+                    <!-- Judul Komponen -->
+                    <div class="component-label-pill" id="component-name">KATETER</div>
+
+                    <div class="carousel-controls">
+                        <!-- Tombol Kiri -->
+                        <button class="arrow-btn" onclick="prevComponent()">
+                            <i class="fa-solid fa-caret-left"></i>
+                        </button>
+
+                        <!-- Gambar Komponen (Draggable) -->
+                        <div class="component-display">
+                            <img id="draggable-item" src="" draggable="true" ondragstart="drag(event)" alt="Alat">
+                        </div>
+
+                        <!-- Tombol Kanan -->
+                        <button class="arrow-btn" onclick="nextComponent()">
+                            <i class="fa-solid fa-caret-right"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SCRIPT LOGIKA GAME -->
+    <script src="script-game-dnd.js"></script>
+
+</body>
+</html>

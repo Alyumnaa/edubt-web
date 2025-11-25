@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Kuis Pilihan Ganda</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER KUIS -->
+    <header class="quiz-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <!-- Navigasi Atas -->
+            <div class="game-nav">
+                <!-- Tombol Reset dengan fungsi JS -->
+                <a href="#" onclick="resetQuiz(); return false;" class="nav-link-icon">
+                    <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+                </a>
+                <!-- Kembali ke Menu Game -->
+                <a href="menu-game.html" class="nav-link-icon">
+                    <i class="fa-solid fa-gamepad"></i> MENU PERMAINAN
+                </a>
+            </div>
+
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA KUIS -->
+    <main class="quiz-main">
+    
+    <!-- 1. Baris Info (Tombol Skor, Waktu, Kirim) -->
+    <div class="quiz-info-bar">
+        <div class="info-pill score-pill">SKOR: <span id="score-value">0</span></div>
+        <div class="info-pill timer-pill"><i class="fa-solid fa-stopwatch"></i> <span id="timer-value">01:30</span></div>
+        <button id="btn-kirim" class="info-pill submit-pill" onclick="submitAnswer()">KIRIM</button>
+    </div>
+
+    <!-- 2. Container Soal & Jawaban -->
+    <div class="quiz-container">
+        
+        <!-- Kotak Kiri -->
+        <div class="question-box">
+            <div class="question-header">PERTANYAAN</div>
+            <div class="question-content">
+                <p id="question-text">Memuat pertanyaan...</p>
+            </div>
+        </div>
+
+        <!-- Kotak Kanan -->
+        <div class="options-box">
+            <div class="options-header">PILIHAN JAWABAN</div>
+            <div class="options-list" id="options-container">
+                <!-- JS akan mengisi ini -->
+            </div>
+        </div>
+
+    </div>
+</main>
+
+    <!-- Hubungkan ke file JavaScript -->
+    <script src="script-game-kuis.js"></script>
+
+</body>
+</html>

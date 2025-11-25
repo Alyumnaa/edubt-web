@@ -1,0 +1,2398 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f4f6fc; /* Warna latar belakang biru muda */
+    color: #333;
+}
+
+/* --- HEADER --- */
+header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.logo-container img {
+    height: 80px; /* Sesuaikan tinggi logo */
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.user-profile {
+    background-color: #1f3f5f; /* Warna biru ikon profil */
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* --- MAIN CONTENT --- */
+main {
+    padding: 40px 50px;
+    min-height: 85vh; /* Agar memenuhi layar */
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* KIRI: Teks & Tombol */
+.left-content {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.left-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.left-content p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    background-color: #1f3f5f; /* Warna tombol biru tua/abu */
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px; /* Membuat tombol bulat */
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #1f3f5f;
+}
+
+/* KANAN: Gambar & Menu Kecil */
+/* 1. Container Kanan: Kita atur agar isinya rapat ke bawah */
+.right-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* PENTING: Dorong semua konten ke bawah agar menempel dasar */
+    justify-content: flex-end; 
+    position: relative;
+    /* Tambahan padding bawah agar kartu tidak terlalu mepet tepi layar */
+    padding-bottom: 20px; 
+}
+
+/* 2. Area Pembungkus Gambar */
+.illustration-area {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Pastikan gambar rata bawah di container-nya */
+    z-index: 1; /* Posisi layer di belakang kartu */
+}
+
+/* 3. Gambar Dokternya */
+.doctor-img {
+    width: auto;       /* Lebar otomatis */
+    height: auto;      /* Tinggi otomatis */
+    
+    /* KUNCI PRESISI UKURAN */
+    max-height: 450px; /* Batasi tinggi maksimal agar tidak raksasa */
+    max-width: 100%;   /* Agar tidak melebar keluar layar */
+    
+    object-fit: contain;
+    display: block;
+}
+
+/* 4. Menu Kartu Kecil (Tutorial, Umpan Balik, Tentang Kami) */
+.small-menu-container {
+    display: flex;
+    gap: 20px;
+    
+    /* Pastikan Container ini punya posisi relatif dan z-index lebih tinggi */
+    position: relative;
+    z-index: 10; /* Agar kartu tampil DI DEPAN kaki dokter (efek 3D) */
+    
+    background: transparent; /* Pastikan tidak ada background yang menghalangi */
+}
+
+/* Simulasi Bubble di kanan atas gambar (jika gambar terpisah) */
+.bubble-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #1f3f5f;
+    width: 60px;
+    height: 50px;
+    border-radius: 50% 50% 50% 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    display: none; /* Hapus baris ini jika ingin menampilkan bubble CSS manual */
+}
+
+/* Menu Kartu Kecil (kanan bawah) */
+.small-menu-container {
+    display: flex;
+    gap: 20px;
+    margin-top: -20px; /* Agar sedikit menumpuk ke atas jika perlu */
+    z-index: 10;
+}
+
+.menu-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 20px;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+}
+
+.icon-box {
+    font-size: 24px;
+    color: #1f3f5f;
+    margin-bottom: 8px;
+}
+
+.menu-card span {
+    font-size: 10px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.2;
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column-reverse; /* Gambar di atas, teks di bawah pada HP */
+        text-align: center;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav ul {
+        font-size: 12px;
+    }
+
+    .left-content {
+        padding-right: 0;
+        margin-top: 30px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* --- TAMBAHAN CSS UNTUK HALAMAN INFORMASI --- */
+
+/* 1. Style Header Khusus Informasi */
+.active-link {
+    color: #333 !important;       /* Warna teks jadi lebih gelap (Hitam/Abu tua) */
+    font-weight: 700 !important;  /* Membuat teks TEBAL (Bold) */
+    border-bottom: 3px solid #333;/* Memberi GARIS BAWAH tebal */
+    padding-bottom: 5px;          /* Jarak antara teks dan garis bawah */
+}
+
+.user-profile-pill {
+    background-color: #1f3f5f;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 2. Layout Utama Halaman Informasi */
+.info-main {
+    display: block; /* Override flex center dari main sebelumnya */
+    padding: 30px 50px;
+}
+
+.info-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 3. Styling Kartu Putih */
+.info-card {
+    background-color: white;
+    border-radius: 25px;
+    padding: 25px 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.card-icon-large img {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+}
+
+.card-text {
+    flex: 1;
+}
+
+.card-title {
+    color: #1f3f5f; /* Warna biru judul */
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.card-text p {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* 4. Styling Khusus Kartu Kedua (Checklist) */
+.middle-text {
+    flex: 1.5; /* Memberi ruang teks lebih sedikit agar checklist muat */
+}
+
+.card-extra {
+    flex: 1;
+}
+
+.check-list {
+    list-style: none;
+}
+
+.check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: #444;
+}
+
+.check-list li i {
+    color: #4CAF50; /* Warna hijau checkmark */
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+.info-list {
+    padding-left: 20px;
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Responsif Mobile untuk Halaman Info */
+@media (max-width: 768px) {
+    .info-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .check-list li {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .bottom-row {
+        flex-direction: column;
+    }
+
+    .home-button-box {
+        width: 100%;
+        flex-direction: row;
+        gap: 15px;
+        height: 80px;
+    }
+    
+    .home-button-box i {
+        margin-bottom: 0;
+    }
+}
+
+/* --- TAMBAHAN CSS UNTUK HALAMAN LAPOR KENDALA --- */
+
+/* Layout Container Lapor */
+/* 1. Container Utama: Pastikan tinggi memenuhi layar */
+.lapor-main {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Tetap di tengah secara vertikal keseluruhan */
+    padding: 40px 50px;
+    min-height: 85vh; /* Tinggi minimal layar */
+    box-sizing: border-box;
+    overflow: hidden; /* Mencegah scrollbar jika gambar terlalu besar */
+}
+
+/* 2. Container Pembungkus (Kotak Putih + Gambar) */
+.lapor-container {
+    display: flex;
+    /* KUNCI 1: align-items: flex-end 
+       Ini membuat Kotak Putih dan Kaki Dokter sejajar di garis bawah */
+    align-items: flex-end; 
+    justify-content: center;
+    width: 100%;
+    max-width: 1100px;
+    gap: 0; /* Hilangkan gap default, kita atur lewat margin agar lebih presisi */
+}
+
+/* 3. Kartu Putih (Formulir) */
+.form-card {
+    background-color: white;
+    border-radius: 30px;
+    padding: 40px;
+    flex: 1.4; /* Lebar kartu sedikit dominan */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    z-index: 2; /* Pastikan kartu ada di atas jika gambar digeser menumpuk */
+    margin-right: -20px; /* Opsional: Membuat gambar sedikit masuk ke belakang kartu */
+}
+
+.form-title {
+    color: #1f3f5f; /* Warna biru judul */
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.form-subtitle {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.link-highlight {
+    color: #1f3f5f;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Styling Input */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #1f3f5f; /* Border biru */
+    border-radius: 30px;
+    font-size: 1rem;
+    color: #555;
+    outline: none;
+    background-color: transparent;
+    appearance: none; /* Hilangkan panah default browser */
+}
+
+/* Ikon panah custom untuk select */
+.input-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1f3f5f;
+    pointer-events: none;
+    font-size: 1.5rem;
+}
+
+/* Styling Tombol Group */
+.form-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.btn-action {
+    border: none;
+    background-color: #1f3f5f;
+    color: white;
+    padding: 15px 0;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-action:hover {
+    background-color: #1f3f5f;
+}
+
+.btn-kirim {
+    width: 150px; /* Tombol kirim lebih kecil */
+}
+
+.btn-home {
+    flex: 1; /* Tombol home mengisi sisa ruang */
+}
+
+/* Styling Pesan Sukses */
+.success-message {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.success-message i {
+    color: #68B92E; /* Warna hijau checkmark */
+    font-size: 1.8rem;
+}
+
+/* Styling Ilustrasi Kanan */
+.illustration-right {
+    flex: 1; /* Mengambil sisa ruang */
+    display: flex;
+    justify-content: center; /* Tengahkan gambar di area kanannya */
+    position: relative;
+}
+
+/* 5. Gambar Dokternya */
+.illustration-right img {
+    /* KUNCI 2: Atur ukuran agar proporsional */
+    width: auto;          /* Lebar otomatis ikut tinggi */
+    height: auto;         /* Reset tinggi */
+    max-width: 110%;      /* Boleh sedikit lebih lebar dari wadahnya */
+    max-height: 550px;    /* Batasi tingginya agar tidak terlalu raksasa */
+    
+    /* KUNCI 3: Penyesuaian Posisi Halus */
+    margin-bottom: -10px; /* Tarik sedikit ke bawah agar tidak melayang */
+    display: block;
+}
+
+/* --- Responsif Mobile (Penting agar tidak rusak di HP) --- */
+@media (max-width: 900px) {
+    .lapor-container {
+        flex-direction: column; /* Tumpuk ke bawah */
+        align-items: center;
+    }
+    
+    .form-card {
+        margin-right: 0;
+        width: 100%;
+        flex: none;
+    }
+
+    .illustration-right {
+        order: -1; /* Gambar pindah ke atas form di HP */
+        margin-bottom: 20px;
+    }
+
+    .illustration-right img {
+        max-height: 250px; /* Perkecil gambar di HP */
+        margin-bottom: 0;
+    }
+}
+
+/* --- TAMBAHAN CSS UNTUK HALAMAN LOGIN --- */
+
+/* 1. Header Khusus Login */
+.login-header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.login-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-action {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    font-size: 16px; /* Font agak besar sesuai gambar */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+}
+
+.nav-action i {
+    font-size: 1.2rem;
+    color: #1f3f5f; /* Warna ikon biru */
+}
+
+.nav-action:hover {
+    color: #1f3f5f;
+}
+
+/* 2. Layout Utama Login */
+.login-main {
+    width: 100%;
+    height: 100vh; /* Tinggi penuh layar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ECF4F8;
+    padding-top: 60px; /* Sedikit padding atas agar tidak nabrak header */
+}
+
+.login-container {
+    display: flex;
+    
+    /* INI KUNCINYA: flex-end membuat kotak dan gambar RATA BAWAH */
+    align-items: flex-end; 
+    justify-content: center;
+    width: 100%;
+    max-width: 1100px;
+    height: auto; /* Biarkan tinggi menyesuaikan isi */
+}
+
+/* 3. Kartu Login Putih */
+.login-card {
+    flex: 1; /* Lebar proporsional */
+    max-width: 480px;
+    background-color: white;
+    border-radius: 40px;
+    padding: 50px 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    
+    /* Pastikan kartu punya tinggi yang pas */
+    position: relative;
+    z-index: 10; /* Agar kartu ada di depan jika gambar melebar */
+    margin-bottom: 0; /* Pastikan tidak ada margin bawah */
+}
+
+.login-title {
+    color: #1f3f5f;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* 4. Input dengan Ikon di Dalam */
+.input-wrapper {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 15px 20px 15px 60px; /* Padding kiri besar untuk tempat ikon */
+    border: 2px solid #1f3f5f;
+    border-radius: 30px;
+    font-size: 1rem;
+    outline: none;
+    color: #555;
+}
+
+.input-wrapper input::placeholder {
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-icon-left {
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: #1f3f5f;
+}
+
+.input-icon-right {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: #1f3f5f;
+    cursor: pointer;
+}
+
+/* 5. Opsi Login (Checkbox & Lupa Sandi) */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.remember-me input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    text-decoration: underline;
+    color: #1f3f5f;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* 6. Tombol Masuk Besar */
+.btn-full-login {
+    width: 100%;
+    background-color: #0c6980;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+}
+
+.btn-full-login:hover {
+    background-color: #0c6980;
+}
+
+/* 7. Link Daftar */
+.register-link {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.register-link a {
+    color: #1f3f5f;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Ilustrasi */
+.illustration-side {
+    flex: 1.2; /* Memberi ruang lebih luas untuk gambar */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Pastikan gambar menempel di dasar */
+    position: relative;
+    
+    /* Tarik gambar mendekat ke kartu agar tidak ada celah aneh */
+    margin-left: 50px; 
+    
+    /* Hapus margin bawah agar nempel garis */
+    margin-bottom: 0; 
+}
+
+.illustration-side img {
+    width: auto;
+    height: auto;
+    
+    /* Agar gambar besar dan memenuhi ruang */
+    max-height: 530px; /* Batas tinggi agar tidak terlalu raksasa */
+    max-width: 130%;   /* Boleh melebar sedikit keluar areanya */
+    
+    /* Efek Zoom agar terlihat penuh */
+    transform: scale(1.10); 
+    transform-origin: bottom center; /* Zoom membesar ke atas, kaki tetap di bawah */
+    
+    display: block;
+    filter: drop-shadow(10px 0px 20px rgba(0,0,0,0.1));
+}
+
+/* Link Wrapper di Index (untuk menghilangkan garis bawah default pada a) */
+.user-profile-link {
+    text-decoration: none;
+}
+
+/* Responsif Login */
+@media (max-width: 900px) {
+    .login-main {
+        height: auto;
+        padding: 100px 20px 50px 20px;
+        align-items: flex-start;
+    }
+
+    .login-container {
+        flex-direction: column-reverse; /* Gambar di atas */
+        align-items: center; /* Di HP kembali ke tengah */
+        gap: 20px;
+    }
+
+    .illustration-side {
+        margin-left: 0;
+        margin-bottom: -30px;
+    }
+
+    .illustration-side img {
+        max-height: 280px;
+        transform: none;
+    }
+}
+
+/* --- TAMBAHAN CSS UNTUK HALAMAN MENU GAME --- */
+
+/* 1. Header Khusus Game (Layout Flexbox Kompleks) */
+.game-header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.game-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link-icon {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.nav-link-icon i {
+    font-size: 1.2rem;
+    color: #1f3f5f;
+}
+
+/* 2. Layout Utama Halaman Game */
+.game-main {
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 85vh;
+}
+
+/* 3. Judul Pill Biru */
+.game-title-pill {
+    background-color: #1f3f5f;
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* 4. Container Kartu */
+.game-selection-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    width: 100%;
+    max-width: 1000px;
+    align-items: stretch; /* MEMAKSA TINGGI KARTU SAMA */
+}
+
+/* 5. Styling Kartu Game */
+.game-card {
+    flex: 1; /* Membagi lebar sama rata */
+    background-color: white;
+    border-radius: 30px;
+    overflow: hidden; /* Agar header tidak keluar dari border-radius */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.card-link {
+    flex: 1; /* Agar lebar kedua kartu sama */
+    text-decoration: none;
+    color: inherit;
+    display: flex; /* PENTING: Agar anak elemennya (game-card) bisa full height */
+}
+
+.game-card:hover .game-img-area img {
+    transform: scale(1.05);
+}
+
+.game-card-header {
+    background-color: #1f628e; /* Biru Tua sesuai gambar */
+    padding: 20px;
+    text-align: center;
+}
+
+.game-card-header h2 {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* Body Kartu (Putih) */
+.game-card-body {
+    padding: 40px 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Ubah ke 'center' jika ingin teks di tengah vertikal */
+    flex-grow: 1; /* PENTING: Bagian putih ini akan melar mengisi sisa ruang */
+    height: 100%;
+}
+
+.game-card-body p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-top: 10px;
+    padding: 0 10px; /* Sedikit jarak kiri kanan teks */
+}
+
+/* Styling Ikon Besar */
+.game-img-area {
+    width: 100%;
+    height: 180px; /* Tinggi area gambar, sesuaikan jika perlu */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.game-img-area img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Agar gambar pas dan tidak gepeng */
+    transition: transform 0.3s;
+}
+
+/* CSS Tambahan untuk membuat ikon mirip gambar */
+.dashed-box {
+    position: absolute;
+    font-size: 3rem !important;
+    right: -10px;
+    top: -10px;
+    opacity: 0.5;
+}
+
+.question-mark {
+    position: absolute;
+    font-size: 2rem !important;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    bottom: 10px;
+    right: 10px;
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .header-right-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .game-selection-container {
+        flex-direction: column;
+    }
+
+    .game-title-pill {
+        font-size: 1rem;
+        padding: 15px 20px;
+        width: 100%;
+    }
+}
+
+/* --- TAMBAHAN CSS UNTUK GAME KUIS --- */
+
+/* Header Kuis (menggunakan styling header-right-group di atas) */
+.quiz-header {
+    /* Style dasar header sudah dicover di section global header */
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Container Utama Kuis - DIPUSATKAN */
+.quiz-main {
+    display: flex;
+    flex-direction: column; /* Tumpuk atas (tombol) dan bawah (soal) */
+    align-items: center;    /* Rata tengah horizontal */
+    justify-content: center; /* Rata tengah vertikal */
+    min-height: 85vh;
+    padding: 20px;
+    width: 100%;
+}
+
+/* Info Bar (Skor, Timer, Kirim) */
+.quiz-info-bar {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: flex-end; /* Tombol di kanan atas box soal */
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-pill {
+    background-color: #0c6980;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 120px;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.submit-pill {
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.submit-pill:hover {
+    background-color: #0c6980;
+}
+
+.submit-pill:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Container Soal & Jawaban (Split Kiri Kanan) */
+.quiz-container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+    align-items: stretch; /* Memaksa tinggi Kiri & Kanan SAMA */
+}
+
+/* Box Style Dasar */
+.question-box, .options-box {
+    background-color: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Lebar 50:50 */
+}
+
+/* Header Biru di dalam kotak */
+.question-header, .options-header {
+    background-color: #1f628e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+/* Isi Konten Pertanyaan */
+.question-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.question-content p {
+    font-size: 1.4rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Isi Konten Pilihan Jawaban */
+.options-list {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* --- TAMBAHAN PENTING: Styling Tombol Opsi (A, B, C, D) --- */
+/* Tanpa ini, tombol pilihan jawaban tidak akan terlihat bagus */
+.option-btn {
+    background-color: #E0E0E0; /* Abu-abu muda default */
+    border: none;
+    padding: 15px 20px;
+    border-radius: 30px;
+    text-align: left;
+    font-size: 0.95rem;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.option-btn:hover {
+    background-color: #d0d0d0;
+}
+
+/* State Saat Dipilih (Klik) */
+.option-btn.selected {
+    background-color: #1f628e;
+    color: white;
+    border: 2px solid #333; /* Opsional: Border penegas */
+}
+
+/* State Jawaban BENAR (Otomatis dari JS) */
+.option-btn.correct {
+    background-color: #68B92E !important; /* Hijau */
+    color: white !important;
+    border: none;
+}
+
+/* State Jawaban SALAH (Otomatis dari JS) */
+.option-btn.wrong {
+    background-color: #D32F2F !important; /* Merah */
+    color: white !important;
+    border: none;
+}
+
+@media (max-width: 900px) {
+    /* Layout Global */
+    .container {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Layout Lapor & Login */
+    .lapor-container, .login-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .illustration-right img, .illustration-side img {
+        transform: none;
+        margin-top: 20px;
+        max-width: 250px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .btn-kirim { width: 100%; }
+
+    /* Layout Menu Game */
+    .game-selection-container {
+        flex-direction: column;
+    }
+
+    /* Layout Kuis */
+    .quiz-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .quiz-info-bar {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* --- TAMBAHAN CSS UNTUK HALAMAN TUTORIAL --- */
+
+/* Reuse Header Style */
+.tutorial-header {
+    background-color: #fff;
+    width: 100%; /* PENTING: Pastikan header mengambil lebar penuh layar */
+    display: flex;
+    align-items: center;
+    padding: 15px 50px; /* Padding kiri-kanan */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-sizing: border-box; /* Agar padding tidak menambah lebar total */
+    
+    /* Pastikan logo di kiri, sisanya di kanan */
+    justify-content: space-between; 
+}
+
+.header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    
+    /* KUNCI RAHASIA: */
+    /* margin-left: auto akan mendorong elemen ini sejauh mungkin ke kanan */
+    margin-left: auto; 
+}
+
+.logo-container {
+    flex-shrink: 0; /* Logo jangan mengecil */
+    margin-right: auto; /* Opsional: Dorong tetangga sebelah ke kanan */
+}
+
+/* Layout Utama */
+.tutorial-main {
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 85vh;
+}
+
+/* Judul Pill Besar */
+.tutorial-title-pill {
+    background-color: #1f3f5f; /* Biru Gelap/Hitam sesuai gambar */
+    color: white;
+    padding: 15px 60px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Sisa CSS tombol tetap sama --- */
+.game-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-link-icon {
+    text-decoration: none;
+    color: #666;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+.nav-link-icon:hover {
+    color: #566B8D;
+}
+
+/* Container Dua Kolom */
+.tutorial-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    align-items: flex-start; /* Agar tinggi menyesuaikan konten masing-masing */
+}
+
+/* Kartu Utama (Background Putih Pembungkus) */
+.tutorial-card {
+    flex: 1;
+    background-color: white;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Kartu (Biru) */
+.tutorial-header-box {
+    background-color: #1f628e; /* Biru agak gelap seperti di gambar (Header Kolom) */
+    padding: 25px;
+    text-align: center;
+}
+
+.tutorial-header-box h2 {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* Body Kartu */
+.tutorial-body {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Item Instruksi (Kotak Border Biru) */
+.tutorial-item {
+    border: 2px solid #1f628e; /* Garis tepi biru */
+    border-radius: 50px; /* Sudut sangat bulat (Pill) */
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 100px; /* Agar terlihat seragam */
+}
+
+.tut-icon {
+    font-size: 2.5rem;
+    color: #1f628e;
+    min-width: 60px; /* Lebar tetap untuk area ikon */
+    text-align: center;
+}
+
+.tut-text {
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+/* Responsif Mobile */
+@media (max-width: 900px) {
+    .tutorial-container {
+        flex-direction: column;
+    }
+    
+    .tutorial-item {
+        flex-direction: column;
+        text-align: center;
+        border-radius: 30px;
+        padding: 20px;
+    }
+    
+    .tut-text {
+        text-align: center;
+    }
+
+    .tut-icon {
+        margin-bottom: 10px;
+    }
+    
+    .tutorial-title-pill {
+        width: 100%;
+        font-size: 1rem;
+        padding: 15px 20px;
+    }
+}
+
+/* --- TAMBAHAN CSS UNTUK HALAMAN TENTANG KAMI --- */
+
+/* Header Style (Reuse) */
+.about-header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Layout Utama */
+.about-main {
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 85vh;
+}
+
+/* Container Konten */
+.about-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Judul Pill Besar (Biru Gelap) */
+.about-title-pill {
+    background-color: #1F3A5F; /* Warna biru gelap sesuai gambar */
+    color: white;
+    padding: 15px 0;
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Baris Atas (Misi & Mitra) --- */
+.about-top-row {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+}
+
+.about-card {
+    background-color: white;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Kartu Misi & Mitra (Split 50:50) */
+.mission-card, .partner-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.card-img-side img {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+}
+
+.card-content-side h3 {
+    color: #1f3f5f;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.card-content-side p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.email-contact {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 10px;
+}
+
+.email-contact a {
+    color: #1f3f5f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* --- Baris Bawah (Tim) --- */
+.team-card {
+    width: 100%;
+    padding: 40px 30px; /* Padding atas bawah lebih besar */
+}
+
+.team-grid {
+    display: flex;
+    justify-content: space-around; /* Jarak antar anggota merata */
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 150px;
+}
+
+/* Foto Bulat */
+.member-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* Membuat lingkaran */
+    object-fit: cover;
+    border: 3px solid #f4f6fc; /* Border tipis biar rapi */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+.member-name {
+    color: #1f3f5f;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.highlight-name {
+    color: #1f3f5f; /* Bisa dibedakan jika perlu, tapi di gambar warnanya sama */
+}
+
+.member-role {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Responsif Mobile */
+@media (max-width: 900px) {
+    .about-top-row {
+        flex-direction: column;
+    }
+
+    .mission-card, .partner-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .team-grid {
+        gap: 40px; /* Jarak lebih lebar di HP */
+    }
+    
+    .about-title-pill {
+        border-radius: 15px;
+    }
+}
+
+/* --- CSS RIWAYAT BARU (SINGLE COLUMN) --- */
+.history-header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.history-main {
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 85vh;
+}
+
+/* Kartu Lebar Utama */
+.history-wide-card {
+    width: 100%;
+    max-width: 900px; /* Lebar maksimal agar enak dilihat */
+    background-color: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Biru Panjang */
+.history-header-wide {
+    background-color: #1f628e; /* Warna Biru Tua */
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Container List */
+.history-list-wide {
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 300px; /* Tinggi minimal agar kotak putihnya besar */
+}
+
+/* Item Baris (Pill Shape dengan Border Hitam) */
+.history-item-row {
+    width: 100%;
+    border: 2px solid #000; /* Border Hitam Solid sesuai gambar */
+    border-radius: 50px;    /* Sangat bulat (Pill) */
+    padding: 15px 30px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+    background-color: #f9f9f9; /* Sedikit abu sangat muda agar kontras */
+}
+
+.empty-placeholder {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* Tombol Hapus */
+.btn-clear-history {
+    margin-top: 30px;
+    background: transparent;
+    border: 1px solid #1f628e;
+    padding: 10px 30px;
+    border-radius: 20px;
+    color: #1f628e;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-clear-history:hover {
+    background-color: #1f628e;
+    color: white;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .history-item-row {
+        font-size: 0.9rem;
+        padding: 15px;
+    }
+}
+
+/* --- CSS KHUSUS HALAMAN UMPAN BALIK (UPDATE SESUAI GAMBAR) --- */
+
+/* 1. Header */
+.feedback-header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Jarak antar elemen header */
+}
+
+/* Link Teks (Muat Ulang & Halaman Utama) */
+.nav-action-link {
+    text-decoration: none;
+    color: #666;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-action-link i {
+    font-size: 1.2rem;
+    color: #1f3f5f; /* Warna ikon biru keabu-abuan */
+}
+
+.nav-action-link:hover {
+    color: #1f3f5f;
+}
+
+/* Profil Pill */
+.dark-pill {
+    background-color: #1f3f5f !important; /* Warna pill profil gelap */
+}
+
+/* 2. Layout Konten */
+.feedback-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 50px;
+    min-height: 85vh;
+}
+
+.feedback-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    gap: 50px;
+}
+
+.feedback-left {
+    flex: 1.5; /* Area form lebih lebar */
+}
+
+/* Judul */
+.feedback-title {
+    color: #1f3f5f;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.feedback-subtitle {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+.link-highlight {
+    color: #1f3f5f;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* 3. Input Pill (Lonjong dengan Background Abu Muda) */
+.input-pill {
+    width: 100%;
+    padding: 18px 30px;
+    margin-bottom: 20px;
+    border: 2px solid #1f3f5f; /* Border Biru */
+    border-radius: 50px;       /* Sudut Sangat Bulat */
+    font-size: 1rem;
+    outline: none;
+    color: #333;
+    background-color: #F8F9FA; /* Background agak abu sangat muda */
+    transition: border 0.3s;
+}
+
+.input-pill::placeholder {
+    color: #888;
+}
+
+.input-pill:focus {
+    border-color: #1f3f5f;
+    background-color: #fff;
+}
+
+/* 4. Rating & Tombol */
+.rating-submit-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.rating-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.star-group {
+    display: flex;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.star-icon {
+    font-size: 1.8rem; /* Bintang agak besar */
+    color: #ccc;      /* Warna default abu */
+    transition: transform 0.2s;
+}
+
+/* Warna Bintang Aktif (Cyan / Biru Muda sesuai gambar) */
+.active-star {
+    color: #70C3CE !important; 
+}
+
+.star-icon:hover {
+    transform: scale(1.1);
+}
+
+/* 5. Tombol Kirim (Teal Gelap) */
+.btn-kirim-teal {
+    background-color: #0c6980; /* Warna Teal Gelap sesuai gambar */
+    color: white;
+    border: none;
+    padding: 12px 50px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.btn-kirim-teal:hover {
+    background-color: #0c6980;
+}
+
+/* 6. Ilustrasi */
+.img-doctor {
+    max-width: 100%;
+    height: auto;
+    transform: scale(1.2) translateX(20px); /* Efek gambar besar di kanan */
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .feedback-container {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .rating-submit-area {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .img-doctor {
+        transform: none;
+        max-width: 250px;
+        margin-bottom: 20px;
+    }
+}
+
+/* --- CSS KHUSUS HALAMAN MENU KUIS (PRE-GAME) --- */
+
+/* Mencegah efek hover naik pada kartu di halaman ini saja */
+.cursor-default {
+    cursor: default;
+    transform: none !important; /* Mematikan efek naik saat hover */
+}
+
+/* Layout Body Kartu Kanan */
+.menu-buttons-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Jarak antar tombol */
+    width: 100%;
+    padding: 40px;
+}
+
+/* Tombol Garis Tepi (Outline Button) */
+.btn-menu-outline {
+    display: block;
+    width: 100%;
+    max-width: 350px; /* Lebar maksimal tombol */
+    padding: 18px 20px;
+    border: 2px solid #1f628e; /* Warna garis biru tua */
+    border-radius: 50px; /* Sudut sangat bulat (Pill) */
+    background-color: white;
+    color: #666; /* Warna teks abu */
+    font-size: 1.1rem;
+    font-weight: 600; /* Teks sedikit tebal */
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Efek saat mouse di atas tombol */
+.btn-menu-outline:hover {
+    background-color: #1f628e; /* Background jadi biru */
+    color: white; /* Teks jadi putih */
+    transform: translateY(-3px); /* Sedikit naik */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .menu-buttons-body {
+        padding: 20px;
+    }
+    
+    .btn-menu-outline {
+        font-size: 1rem;
+        padding: 15px;
+    }
+}
+
+/* --- CSS UNTUK GAME DRAG AND DROP --- */
+
+/* Layout Utama */
+.drag-main {
+    padding: 30px 50px;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Top Bar (Judul & Tombol Next) */
+.drag-top-bar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.drag-title-info h1 {
+    color: #1f3f5f;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.drag-title-info p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.btn-next-blue {
+    background-color: #0c6980; /* Teal Gelap */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-next-blue:hover {
+    background-color: #0c6980;
+}
+
+/* Container Game (Split) */
+.drag-container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    align-items: flex-start;
+}
+
+/* Panel Style */
+.drag-card {
+    background-color: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.panel-header {
+    background-color: #1f628e; /* Biru Tua Header */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+/* Left Panel (Meja Operasi) */
+.left-panel {
+    flex: 1.5;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.drop-zone {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.drop-zone img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* Notifikasi Sukses (Hijau) */
+.success-notification {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #444;
+    margin-bottom: 20px;
+    font-weight: 500;
+    width: 100%;
+}
+
+.success-notification i {
+    color: #68B92E; /* Hijau Centang */
+    font-size: 1.8rem;
+}
+
+/* Right Panel Wrapper */
+.right-panel-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Instruction Box */
+.instruction-body {
+    padding: 30px;
+    text-align: center;
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.5;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Component Carousel Area */
+.component-selector-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.component-label-pill {
+    background-color: #1f628e;
+    color: white;
+    padding: 10px 40px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: -15px; /* Overlap sedikit ke bawah */
+    z-index: 2;
+}
+
+.carousel-controls {
+    background-color: white;
+    border-radius: 30px;
+    padding: 40px 20px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 1;
+}
+
+/* Tombol Panah Segitiga (Mirip Gambar) */
+.arrow-btn {
+    background-color: #F39C12; /* Oranye/Kuning */
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    /* Membuat bentuk segitiga tumpul atau rounded triangle */
+    clip-path: polygon(20% 0%, 80% 0%, 100% 50%, 80% 100%, 20% 100%, 0% 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.arrow-btn:hover {
+    transform: scale(1.1);
+    background-color: #e67e22;
+}
+
+.component-display img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    cursor: grab;
+    transition: transform 0.2s;
+}
+
+.component-display img:active {
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .drag-container {
+        flex-direction: column;
+    }
+    
+    .drag-top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+}
+
+/* --- CSS HALAMAN LIHAT HASIL (DRAG DROP) --- */
+
+.result-main {
+    padding: 40px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.result-container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+    align-items: stretch; /* Agar tinggi kartu sama */
+}
+
+.result-card {
+    flex: 1; /* Bagi 50:50 */
+    background-color: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Biru Tua */
+.result-header-box {
+    background-color: #1f628e; /* Biru Gelap (Sesuai Gambar) */
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Body Kartu */
+.result-body-box {
+    padding: 50px 30px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Teks Abu-abu (Selamat...) */
+.result-text-gray {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Judul Biru (Berhasil Dimainkan) */
+.result-title-blue {
+    color: #1f3f5f; /* Biru Tua Gelap */
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.result-text-small {
+    font-size: 0.95rem;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Tombol Main Lagi (Dark Blue) */
+.btn-main-lagi-dark {
+    background-color: #1f3f5f;
+    color: white;
+    padding: 12px 50px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn-main-lagi-dark:hover {
+    background-color: #1f3f5f;
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .result-container {
+        flex-direction: column;
+    }
+}
+
+/* --- 1. HEADER & DROPDOWN BAHASA --- */
+header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: none; /* Gambar terlihat clean tanpa bayangan tajam */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #555; /* Warna teks abu gelap */
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #1f3f5f;
+}
+
+/* Dropdown Container */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    padding: 10px 0; /* Tambah area klik */
+}
+
+/* 2. Style Tombol Bahasa (ID) */
+.dropbtn {
+    color: #555;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Jarak antara teks ID dan panah */
+}
+
+/* Isi Dropdown */
+.dropdown-content {
+    display: none; /* Sembunyi default */
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15); /* Bayangan lebih tebal */
+    z-index: 9999; /* PENTING: Agar muncul di paling atas */
+    border-radius: 8px;
+    top: 100%; /* Muncul pas di bawah teks */
+    left: 50%;
+    transform: translateX(-50%); /* Rata tengah */
+    border: 1px solid #eee;
+}
+
+/* 4. Style Link Bahasa */
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    text-align: left;
+    border-bottom: 1px solid #f5f5f5;
+    transition: background 0.2s;
+}
+
+.dropdown-content a:hover {
+    background-color: #ECF4F8; /* Warna biru muda saat hover */
+    color: #1f3f5f;
+}
+
+.dropdown-content a:hover {
+    background-color: #ECF4F8;
+}
+
+/* Tampilkan saat hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Profil User Bulat (Kanan Atas) */
+.user-profile {
+    background-color: #1f3f5f; /* Biru Gelap */
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+/* --- 2. TOMBOL UTAMA (HERO BUTTONS) --- */
+/* Ini yang membuat tombol berwarna Biru Gelap seperti gambar */
+.btn-main-dark {
+    background-color: #1f3f5f; /* Kode warna Navy/Biru Gelap */
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px; /* Sudut membulat */
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    text-transform: uppercase;
+    display: inline-block;
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: background 0.3s, transform 0.2s;
+    border: none;
+}
+
+.btn-main-dark:hover {
+    background-color: #1f3f5f; /* Lebih gelap saat di-hover */
+    transform: translateY(-2px);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* --- 3. Reset Link Style untuk Kartu Menu Kecil --- */
+.card-link-reset {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Sembunyikan Bar Google di Atas */
+.goog-te-banner-frame.skiptranslate {
+    display: none !important;
+} 
+body {
+    top: 0px !important; 
+}
+
+/* Modifikasi Tampilan Tombol Google */
+#google_translate_element .goog-te-gadget-simple {
+    background-color: #fff;
+    border: 1px solid #eee;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+#google_translate_element .goog-te-gadget-simple img {
+    display: none; /* Hapus ikon Google jika mau */
+}
+
+#google_translate_element .goog-te-menu-value span {
+    color: #555;
+    font-weight: 600;
+}

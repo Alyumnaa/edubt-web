@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Beranda</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER (Desain Kembali Seperti Gambar) -->
+    <header>
+        <div class="logo-container">
+            <!-- Pastikan logo Anda sudah benar -->
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <nav>
+    <ul>
+        <!-- MENU BAHASA (DROPDOWN) -->
+        <li class="dropdown">
+            <!-- Tambahkan href="javascript:void(0)" agar tidak refresh saat diklik -->
+            <a href="javascript:void(0)" class="dropbtn">
+                <span id="current-lang">ID</span> <i class="fa-solid fa-caret-down"></i>
+            </a>
+            
+            <!-- Isi Pilihan Bahasa -->
+            <div class="dropdown-content">
+                <a href="#" onclick="setLanguage('id')">Indonesia (ID)</a>
+                <a href="#" onclick="setLanguage('en')">English (EN)</a>
+                <a href="#" onclick="setLanguage('tw')">Taiwan (TW)</a>
+                <a href="#" onclick="setLanguage('jp')">Jepang (JP)</a>
+                <a href="#" onclick="setLanguage('kr')">Korea (KR)</a>
+                <a href="#" onclick="setLanguage('de')">Jerman (DE)</a>
+            </div>
+        </li>
+
+                <li><a href="informasi.html" data-i18n="nav_info">INFORMASI</a></li>
+                <li><a href="lapor-kendala.html" data-i18n="nav_report">LAPOR KENDALA</a></li>
+            </ul>
+            
+            <!-- Profil User Bulat (Sesuai Gambar) -->
+            <a href="masuk.html" class="user-profile-link">
+                <div class="user-profile">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </a>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main>
+        <div class="container">
+            
+            <!-- KIRI -->
+            <div class="left-content">
+                <h1>
+                    <span data-i18n="hero_title1">Memberdayakan</span><br>
+                    <span data-i18n="hero_title2">Menyelamatkan Nyawa</span><br>
+                    <span data-i18n="hero_title3">Peduli UBT</span>
+                </h1>
+                <p data-i18n="hero_desc">
+                    Memberdayakan tenaga kesehatan dengan pengetahuan dan keterampilan yang tepat agar mampu melakukan pemasangan UBT secara aman, cepat, dan efektif.
+                </p>
+
+                <!-- TOMBOL UTAMA (Biru Gelap Sesuai Gambar) -->
+                <div class="cta-buttons">
+                    <a href="menu-game.html" class="btn-main-dark" data-i18n="btn_start">MULAI PERMAINAN SIMULASI</a>
+                    <a href="riwayat-game.html" class="btn-main-dark" data-i18n="btn_history">RIWAYAT PERMAINAN</a>
+                </div>
+            </div>
+
+            <!-- KANAN -->
+            <div class="right-content">
+                <div class="illustration-area">
+                    <!-- Ganti dengan gambar dokter Anda -->
+                    <img src="gambar/halaman-utama.png" alt="Ilustrasi Dokter" class="doctor-img">
+                </div>
+
+                <!-- Menu Kecil di Bawah (Putih) -->
+                <!-- Menu Icon Kecil di Bawah Gambar -->
+                <div class="small-menu-container">
+                    
+                    <!-- Menu Tutorial Permainan (Link ke tutorial-permainan.html) -->
+                     <a href="tutorial-permainan.html" style="text-decoration: none; color: inherit;">
+                        <div class="menu-card">
+                             <div class="icon-box"><i class="fa-solid fa-book-open"></i></div>
+                             <span>Tutorial<br>Permainan</span>
+                            </div>
+                    <!-- Menu Umpan Balik (Link ke umpan-balik.html) -->
+                     <a href="umpan-balik.html" style="text-decoration: none; color: inherit;">
+                    <div class="menu-card">
+                        <div class="icon-box"><i class="fa-solid fa-message"></i></div>
+                        <span>Umpan<br>Balik</span>
+                    </div>
+                    <!-- Menu Tentang Kami (Link ke tentang-kami.html) -->
+                     <a href="tentang-kami.html" style="text-decoration: none; color: inherit;">
+                    <div class="menu-card">
+                        <div class="icon-box"><i class="fa-solid fa-info"></i></div>
+                        <span>Tentang<br>Kami</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Script Bahasa -->
+<script src="bahasa.js"></script>
+</body>
+</html>

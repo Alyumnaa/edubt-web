@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Lapor Kendala</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <!-- Pastikan file logo sama -->
+            <img src="gambar/logo-web.png" alt="Logo EDUBT" class="main-logo">
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="halaman-utama.html">BAHASA</a></li>
+                <li><a href="informasi.html">INFORMASI</a></li>
+                <!-- Class active pada Lapor Kendala -->
+                <li><a href="lapor-kendala.html" class="active-link">LAPOR KENDALA</a></li>
+            </ul>
+            
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="lapor-main">
+        <div class="lapor-container">
+            
+            <!-- KARTU FORMULIR (KIRI) -->
+            <div class="form-card">
+                <h1 class="form-title">LAPOR KENDALA</h1>
+                <p class="form-subtitle">
+                    Masuk ke akun Anda terlebih dahulu agar dapat <a href="#" class="link-highlight">LAPOR KENDALA</a>
+                </p>
+
+                <form action="#">
+                    <!-- Input Dropdown -->
+                    <div class="input-group">
+                        <select name="jenis_kendala" id="jenis_kendala">
+                            <option value="" disabled selected>Jenis Kendala</option>
+                            <option value="teknis">Kendala Teknis</option>
+                            <option value="akun">Masalah Akun</option>
+                            <option value="konten">Konten Error</option>
+                            <option value="konten">Lainnya</option>
+                        </select>
+                        <i class="fa-solid fa-caret-down input-icon"></i>
+                    </div>
+
+                    <!-- Input Text Biasa -->
+                    <div class="input-group">
+                        <input type="text" placeholder="Deskripsi Kendala">
+                    </div>
+
+                    <!-- Tombol Aksi -->
+                    <div class="form-buttons">
+                        <button type="button" class="btn-action btn-kirim">KIRIM</button>
+                        
+                        <!-- Tombol Halaman Utama (Link yang dibentuk tombol) -->
+                        <a href="halaman-utama.html" class="btn-action btn-home">
+                            <i class="fa-solid fa-house"></i> HALAMAN UTAMA
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Pesan Sukses -->
+                <div class="success-message">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Terima kasih atas laporan Anda. Kami akan segera menindaklanjuti.</span>
+                </div>
+            </div>
+
+            <!-- ILUSTRASI DOKTER (KANAN) -->
+            <div class="illustration-right">
+                <!-- Ganti dengan gambar dokter memegang kaca pembesar -->
+                <img src="gambar/lapor-kendala.png" alt="Dokter Lapor Kendala">
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
